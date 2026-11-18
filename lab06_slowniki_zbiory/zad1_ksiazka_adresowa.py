@@ -14,6 +14,7 @@
 contacts = {}
 
 # TODO: Twój kod poniżej
+
 while True:
     command = input().split()
     if command[0] == "dodaj":
@@ -41,4 +42,8 @@ while True:
             print(f"{name}: {nr}")
     
     else:
+<<<<<<< HEAD
         break
+=======
+        break
+>>>>>>> a79c652 (6zad_1)
