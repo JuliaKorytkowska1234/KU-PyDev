@@ -16,3 +16,26 @@
 shopping = []
 
 # TODO: Twój kod poniżej
+
+while True:
+    line = input()
+
+    if line == "koniec":
+        break
+
+    else:
+        command, _, item = line.partition(" ")
+        if command == "dodaj":
+            shopping.append(item)
+        if command == "usuń":
+            if item in shopping:
+                shopping.remove(item)
+            else:
+                print("Nie ma takiego produktu")
+        if command == "sortuj":
+            shopping.sort()
+        if command == "pokaż":
+            if shopping:
+                print(print(", ".join(shopping)))
+            else:
+                print("Lista jest pusta")
