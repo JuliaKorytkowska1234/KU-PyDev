@@ -10,3 +10,21 @@
 # Sprawdzanie  x in seen  w zbiorze jest dużo szybsze niż w liście.
 
 # TODO: Twój kod poniżej
+seen = set()
+delate = 0
+unikalne = []
+while True:
+    words = input("Podaj slowa").split()
+    if not words:
+        break
+
+    for i in range(len(words)):
+        if words[i] not in seen:
+            seen.add(words[i])
+            unikalne.append(words[i])
+        else:
+            delate += 1
+
+print(f"Bez duplikatów: {" ".join(unikalne)}")
+print(f"Usunięto: {delate}")
+print(f"Unikalne (alfabetycznie): {" ".join(sorted(unikalne))}")
