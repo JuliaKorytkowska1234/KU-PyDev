@@ -5,19 +5,24 @@ counter = 0
 
 def apply_to_all(func, values):
     """Zwraca nową listę: func zastosowana do każdego elementu values."""
+    return [func(value) for value in values]    
     raise NotImplementedError
 
 
 def sort_by_last_name(names):
     """Sortuje listę "Imię Nazwisko" po nazwisku – użyj sorted(..., key=lambda ...)."""
+    return sorted(names, key=lambda name: name.split()[-1]) 
     raise NotImplementedError
 
 
 def filter_even(numbers):
     """Zwraca listę liczb parzystych – użyj filter() i lambdy."""
+    return list(filter(lambda x: x % 2 == 0, numbers))
     raise NotImplementedError
 
 
 def increment():
     """Zwiększa zmienną GLOBALNĄ counter o 1 (słowo kluczowe global)."""
+    global counter
+    counter += 1           
     raise NotImplementedError

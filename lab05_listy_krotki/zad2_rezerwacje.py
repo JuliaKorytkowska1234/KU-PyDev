@@ -20,7 +20,9 @@
 ROWS = 5
 SEATS_PER_ROW = 8
 reservations = []
-
+Wskazówki:
+#   - command, _, item = line.partition(" ")  dzieli linię na polecenie i resztę
+#   - ", ".join(lista) skleja elementy listy w jeden tekst
 # TODO: Twój kod poniżej
 
 while True:
@@ -47,4 +49,9 @@ while True:
     if command == "lista":
         print(sorted(reservations))
     if command == "wolna":
+<<<<<<< HEAD
         print(f"Wolna miejsca: {ROWS * SEATS_PER_ROW - len(reservations)}")
+=======
+        print(f"Wolna miejsca: {ROWS * SEATS_PER_ROW - len(reservations)}")
+    
+>>>>>>> abefca9 (06_2)

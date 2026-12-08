@@ -17,6 +17,10 @@ shopping = []
 
 # TODO: Twój kod poniżej
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> abefca9 (06_2)
 while True:
     line = input()
 

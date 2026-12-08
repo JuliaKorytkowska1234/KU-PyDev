@@ -14,21 +14,33 @@ def load_grades(path):
             for row in csv.DictReader(f):
                 row["imie"], row["nazwisko"], row["ocena"]
     """
-    raise NotImplementedError
+    grades = []
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            name = f"{row['imie']} {row['nazwisko']}"
+            grade = float(row["ocena"])
+            grades.append((name, grade))
+    return grades
 
 
 def average(grades):
     """Średnia ocen; dla pustej listy zwraca 0.0."""
+    if not grades:
+        return 0.0          
     raise NotImplementedError
 
 
 def best(grades):
     """Zwraca krotkę studenta z najwyższą oceną (przy remisie – pierwszego z listy)."""
+    if not grades:
+        return None 
     raise NotImplementedError
 
 
 def count_passing(grades, threshold=3.0):
     """Ile ocen jest >= threshold. Parametr ma wartość domyślną 3.0."""
+    count = sum(1 for _, grade in grades if grade >= threshold)
+    return count    
     raise NotImplementedError
 
 

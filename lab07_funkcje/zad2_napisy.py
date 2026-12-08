@@ -10,6 +10,7 @@ def normalize_spaces(text):
     'Ala ma kota'
     Wskazówka: text.split() bez argumentu dzieli po dowolnych białych znakach.
     """
+    return " ".join(text.split())
     raise NotImplementedError
 
 
@@ -22,6 +23,7 @@ def normalize_name(text):
     'Anna-Maria Nowak'
     Wskazówka: użyj normalize_spaces() i metody str.title().
     """
+    return normalize_spaces(text).title()
     raise NotImplementedError
 
 
@@ -32,9 +34,12 @@ def is_palindrome(text):
     True
     Wskazówka: char.isalpha(), text[::-1]
     """
+    text = "".join(char.lower() for char in text if char.isalpha())
+    return text == text[::-1]
     raise NotImplementedError
 
 
 def count_vowels(text):
     """Liczy samogłoski (także polskie: ą, ę, ó, y) bez względu na wielkość liter."""
+    return sum(1 for char in text.lower() if char in VOWELS)
     raise NotImplementedError
