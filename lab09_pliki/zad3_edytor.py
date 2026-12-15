@@ -3,16 +3,24 @@
 
 def read_text(path):
     """Zwraca całą zawartość pliku albo "" gdy plik nie istnieje."""
+    from pathlib import Path
+    if Path(path).exists():
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
     raise NotImplementedError
 
 
-def append_line(path, line):
+def append_line(path, line):    
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(line + "\n")    
     """Dopisuje linię na końcu pliku (ze znakiem nowej linii "\\n")."""
     raise NotImplementedError
 
 
 def line_count(path):
     """Liczba linii w pliku (0 dla nieistniejącego)."""
+    with open(path, "r", encoding="utf-8") as f:
+        return len(f.readlines())
     raise NotImplementedError
 
 
@@ -22,7 +30,13 @@ def replace_word(path, old, new):
     Zapisuje plik z powrotem i zwraca liczbę dokonanych zamian.
     Wskazówka: text.count(old), text.replace(old, new)
     """
-    raise NotImplementedError
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    count = text.count(old)
+    new_text = text.replace(old, new)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new_text)
+    return count
 
 
 def main():

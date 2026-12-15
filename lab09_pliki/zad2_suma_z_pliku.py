@@ -14,4 +14,15 @@ def sum_numbers(path):
         except ValueError:
             skipped += 1
     """
-    raise NotImplementedError
+    total_sum = 0.0
+    skipped_count = 0       
+    for line in open(path, "r", encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue  # Pomijamy puste linie
+        try:
+            value = float(line)
+            total_sum += value
+        except ValueError:
+            skipped_count += 1  # Liczymy pominięte linie
+    return total_sum, skipped_count
